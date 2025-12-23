@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Popconvert Redesign - Interactive Demo</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="styles/design-system.css">
+  <link rel="stylesheet" href="styles/components.css">
+  <link rel="stylesheet" href="styles/onsite-elements.css">
+  <link rel="stylesheet" href="styles/popups.css">
+  <link rel="stylesheet" href="styles/flow.css">
+  
+  <style>
+    /* Demo Page Specific Styles */
+    .demo-page {
+      min-height: 100vh;
+      padding: var(--space-4xl) var(--space-lg);
+    }
+
+    .demo-container {
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .demo-header {
+      text-align: center;
+      margin-bottom: var(--space-4xl);
+    }
+
+    .demo-logo {
+      font-size: var(--font-size-5xl);
+      font-weight: var(--font-weight-extrabold);
+      font-family: var(--font-family-display);
+      background: var(--color-primary-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: var(--space-md);
+    }
+
+    .demo-tagline {
+      font-size: var(--font-size-xl);
+      color: var(--color-text-secondary);
+      margin-bottom: var(--space-2xl);
+    }
+
+    .demo-section {
+      margin-bottom: var(--space-4xl);
+    }
+
+    .demo-section-title {
+      font-size: var(--font-size-3xl);
+      font-weight: var(--font-weight-bold);
+      font-family: var(--font-family-display);
+      color: var(--color-text-primary);
+      margin-bottom: var(--space-sm);
+    }
+
+    .demo-section-description {
+      font-size: var(--font-size-base);
+      color: var(--color-text-secondary);
+      margin-bottom: var(--space-xl);
+    }
+
+    .demo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: var(--space-lg);
+    }
+
+    .demo-card {
+      background: var(--color-bg-secondary);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-xl);
+      padding: var(--space-xl);
+      transition: all var(--transition-base);
+      cursor: pointer;
+    }
+
+    .demo-card:hover {
+      border-color: var(--color-primary);
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-xl), var(--shadow-glow-primary);
+    }
+
+    .demo-card-icon {
+      font-size: var(--font-size-4xl);
+      margin-bottom: var(--space-md);
+    }
+
+    .demo-card-title {
+      font-size: var(--font-size-lg);
+      font-weight: var(--font-weight-semibold);
+      color: var(--color-text-primary);
+      margin-bottom: var(--space-sm);
+    }
+
+    .demo-card-description {
+      font-size: var(--font-size-sm);
+      color: var(--color-text-secondary);
+    }
+
+    .demo-controls {
+      position: fixed;
+      bottom: var(--space-xl);
+      left: var(--space-xl);
+      z-index: var(--z-fixed);
+      display: flex;
+      gap: var(--space-md);
+    }
+
+    .demo-control-btn {
+      width: 56px;
+      height: 56px;
+      border-radius: var(--radius-full);
+      background: var(--glass-bg);
+      backdrop-filter: var(--glass-blur);
+      border: 1px solid var(--glass-border);
+      color: var(--color-text-primary);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: var(--font-size-xl);
+      transition: all var(--transition-base);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .demo-control-btn:hover {
+      background: var(--color-primary-gradient);
+      color: white;
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-xl), var(--shadow-glow-primary);
+    }
+
+    @media (max-width: 640px) {
+      .demo-page {
+        padding: var(--space-2xl) var(--space-md);
+      }
+
+      .demo-controls {
+        bottom: var(--space-md);
+        left: var(--space-md);
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  
+  <!-- Demo Page Content -->
+  <div class="demo-page">
+    <div class="demo-container">
+      
+      <!-- Header -->
+      <header class="demo-header">
+        <h1 class="demo-logo">Popconvert</h1>
+        <p class="demo-tagline">Complete Redesign - Interactive Demo</p>
+        <div class="flex gap-md justify-center">
+          <span class="badge badge-primary">Modern Design</span>
+          <span class="badge badge-success">Fully Responsive</span>
+          <span class="badge badge-warning">Premium Animations</span>
+        </div>
+      </header>
+
+      <!-- On-site Elements Section -->
+      <section class="demo-section">
+        <h2 class="demo-section-title">📍 On-site Elements</h2>
+        <p class="demo-section-description">Sticky bars, FOMO bars, reminder bars, and invitation widgets</p>
+        
+        <div class="demo-grid">
+          <div class="demo-card" onclick="toggleStickyBar('top')">
+            <div class="demo-card-icon">⬆️</div>
+            <h3 class="demo-card-title">Sticky Bar (Top)</h3>
+            <p class="demo-card-description">Fixed top bar with slide-in animation</p>
+          </div>
+
+          <div class="demo-card" onclick="toggleStickyBar('bottom')">
+            <div class="demo-card-icon">⬇️</div>
+            <h3 class="demo-card-title">Sticky Bar (Bottom)</h3>
+            <p class="demo-card-description">Fixed bottom bar with CTA</p>
+          </div>
+
+          <div class="demo-card" onclick="toggleFomoBar()">
+            <div class="demo-card-icon">⏰</div>
+            <h3 class="demo-card-title">FOMO Bar</h3>
+            <p class="demo-card-description">Countdown timer with urgency indicators</p>
+          </div>
+
+          <div class="demo-card" onclick="toggleReminderBar()">
+            <div class="demo-card-icon">🔔</div>
+            <h3 class="demo-card-title">Reminder Bar</h3>
+            <p class="demo-card-description">Gentle reminder with animation</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Gamified Pop-ups Section -->
+      <section class="demo-section">
+        <h2 class="demo-section-title">🎮 Gamified Pop-ups</h2>
+        <p class="demo-section-description">Interactive games with 3-step flow (Opt-in → Game → Reward)</p>
+        
+        <div class="demo-grid">
+          <div class="demo-card" onclick="openPopup('popup-spin-wheel')">
+            <div class="demo-card-icon">🎡</div>
+            <h3 class="demo-card-title">Spin the Wheel</h3>
+            <p class="demo-card-description">Classic wheel of fortune with smooth spin animation</p>
+          </div>
+
+          <div class="demo-card" onclick="openPopup('popup-slot-machine')">
+            <div class="demo-card-icon">🎰</div>
+            <h3 class="demo-card-title">Slot Machine</h3>
+            <p class="demo-card-description">Retro slot machine with rolling reels</p>
+          </div>
+
+          <div class="demo-card" onclick="openPopup('popup-pick-gift')">
+            <div class="demo-card-icon">🎁</div>
+            <h3 class="demo-card-title">Pick a Gift</h3>
+            <p class="demo-card-description">Choose your mystery prize</p>
+          </div>
+
+          <div class="demo-card" onclick="openPopup('popup-tnt')">
+            <div class="demo-card-icon">💣</div>
+            <h3 class="demo-card-title">TNT</h3>
+            <p class="demo-card-description">Explosive surprise reveal</p>
+          </div>
+
+          <div class="demo-card" onclick="openPopup('popup-scratch-card')">
+            <div class="demo-card-icon">🎫</div>
+            <h3 class="demo-card-title">Scratch Card</h3>
+            <p class="demo-card-description">Scratch to reveal your prize</p>
+          </div>
+
+          <div class="demo-card" onclick="openPopup('popup-treasure-hunt')">
+            <div class="demo-card-icon">🗺️</div>
+            <h3 class="demo-card-title">Treasure Hunt</h3>
+            <p class="demo-card-description">Find the hidden treasure</p>
+          </div>
+
+          <div class="demo-card" onclick="openPopup('popup-countdown')">
+            <div class="demo-card-icon">⏱️</div>
+            <h3 class="demo-card-title">Countdown Pop-up</h3>
+            <p class="demo-card-description">Limited time offer with timer</p>
+          </div>
+
+          <div class="demo-card" onclick="openPopup('popup-corner')">
+            <div class="demo-card-icon">📌</div>
+            <h3 class="demo-card-title">Corner Pop-up</h3>
+            <p class="demo-card-description">Discrete bottom-right notification</p>
+          </div>
+
+          <div class="demo-card" onclick="openPopup('popup-regular')">
+            <div class="demo-card-icon">📝</div>
+            <h3 class="demo-card-title">Regular Pop-up</h3>
+            <p class="demo-card-description">Classic form + image layout</p>
+          </div>
+
+          <div class="demo-card" onclick="openPopup('popup-info')">
+            <div class="demo-card-icon">ℹ️</div>
+            <h3 class="demo-card-title">Info Pop-up</h3>
+            <p class="demo-card-description">Image-only announcement</p>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <!-- Demo Controls -->
+  <div class="demo-controls">
+    <button class="demo-control-btn" onclick="toggleInvitationWidget()" title="Toggle Invitation Widget">
+      💬
+    </button>
+    <button class="demo-control-btn" onclick="resetDemo()" title="Reset Demo">
+      🔄
+    </button>
+  </div>
+
+  <!-- On-site Elements (Hidden by default) -->
+  
+  <!-- Sticky Bar Top -->
+  <div class="sticky-bar sticky-bar-top" id="sticky-bar-top">
+    <div class="sticky-bar-container">
+      <div class="sticky-bar-content">
+        <div class="sticky-bar-text">
+          <div class="sticky-bar-title">Title Text</div>
+          <div class="sticky-bar-subtitle">Subtitle Text</div>
+        </div>
+      </div>
+      <div class="sticky-bar-cta">
+        <button class="btn btn-primary btn-sm">CTA Button</button>
+      </div>
+      <button class="sticky-bar-close">×</button>
+    </div>
+  </div>
+
+  <!-- Sticky Bar Bottom -->
+  <div class="sticky-bar sticky-bar-bottom" id="sticky-bar-bottom">
+    <div class="sticky-bar-container">
+      <div class="sticky-bar-content">
+        <img src="https://via.placeholder.com/50" alt="Icon" class="sticky-bar-image">
+        <div class="sticky-bar-text">
+          <div class="sticky-bar-title">Title Text</div>
+          <div class="sticky-bar-subtitle">Subtitle Text</div>
+        </div>
+      </div>
+      <div class="sticky-bar-cta">
+        <button class="btn btn-accent btn-sm">CTA Button</button>
+      </div>
+      <button class="sticky-bar-close">×</button>
+    </div>
+  </div>
+
+  <!-- FOMO Bar -->
+  <div class="fomo-bar" id="fomo-bar">
+    <div class="fomo-bar-container">
+      <div class="fomo-bar-content">
+        <div class="fomo-countdown">
+          <div class="fomo-countdown-numeric">
+            <div class="fomo-countdown-unit">
+              <div class="fomo-countdown-value" data-unit="minutes">14</div>
+              <div class="fomo-countdown-label">Min</div>
+            </div>
+            <div class="fomo-countdown-unit">
+              <div class="fomo-countdown-value" data-unit="seconds">59</div>
+              <div class="fomo-countdown-label">Sec</div>
+            </div>
+          </div>
+        </div>
+        <div class="fomo-bar-message">
+          <div class="fomo-bar-title">Title Text</div>
+          <div class="fomo-bar-subtitle">
+            Use code: <span class="fomo-coupon">COUPON20</span>
+          </div>
+        </div>
+      </div>
+      <button class="btn btn-primary btn-sm">CTA Button</button>
+    </div>
+  </div>
+
+  <!-- Reminder Bar -->
+  <div class="reminder-bar" id="reminder-bar">
+    <div class="reminder-bar-content">
+      <div class="reminder-bar-header">
+        <div class="reminder-bar-icon">🎁</div>
+        <button class="reminder-bar-close">×</button>
+      </div>
+      <div class="reminder-bar-title">Title Text</div>
+      <div class="reminder-bar-message">Message Text</div>
+      <button class="btn btn-primary btn-sm" style="width: 100%;">CTA Button</button>
+    </div>
+  </div>
+
+  <!-- Invitation Widget -->
+  <div class="invitation-widget" id="invitation-widget">
+    <div class="invitation-widget-circle">
+      <span class="invitation-widget-icon">🎁</span>
+      <span class="invitation-widget-badge">1</span>
+    </div>
+    <div class="invitation-widget-bar">
+      <div class="invitation-widget-bar-header">
+        <div class="invitation-widget-bar-title">Title Text</div>
+        <button class="invitation-widget-bar-close">×</button>
+      </div>
+      <div class="invitation-widget-bar-message">Message Text</div>
+      <button class="btn btn-primary btn-sm" style="width: 100%;">CTA Button</button>
+    </div>
+  </div>
+
+  <!-- Pop-ups will be loaded from separate HTML files -->
+  <!-- For demo purposes, I'll include one example inline -->
+
+  <!-- Spin the Wheel Pop-up -->
+  <div class="popup-overlay" id="popup-spin-wheel" style="display: none;">
+    <div class="popup">
+      <button class="popup-close">×</button>
+      
+      <div class="popup-header">
+        <h2 class="popup-title">Spin the Wheel!</h2>
+        <p class="popup-subtitle">Try your luck and win amazing prizes</p>
+      </div>
+
+      <div class="popup-progress">
+        <div class="popup-progress-step active"></div>
+        <div class="popup-progress-step"></div>
+        <div class="popup-progress-step"></div>
+      </div>
+
+      <div class="popup-body">
+        <div class="spin-wheel-container">
+          <div class="spin-wheel">
+            <div class="spin-wheel-pointer"></div>
+            <div class="spin-wheel-disc">
+              <div class="spin-wheel-segment"></div>
+              <div class="spin-wheel-segment"></div>
+              <div class="spin-wheel-segment"></div>
+              <div class="spin-wheel-segment"></div>
+              <div class="spin-wheel-segment"></div>
+              <div class="spin-wheel-segment"></div>
+            </div>
+            <div class="spin-wheel-center">
+              <span style="font-size: 24px;">🎯</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="popup-footer">
+        <button class="btn btn-primary btn-lg" id="spin-wheel-btn">
+          Spin Now! 🎡
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Additional pop-ups would be included here or loaded dynamically -->
+  <!-- For brevity, I'm showing the structure with one example -->
+
+  <!-- Scripts -->
+  <script src="scripts/onsite-elements.js"></script>
+  <script src="scripts/popups.js"></script>
+  <script src="scripts/flow.js"></script>
+  
+  <script>
+    // Demo-specific functions
+    function toggleStickyBar(position) {
+      const bar = document.getElementById(`sticky-bar-${position}`);
+      if (bar) {
+        bar.classList.toggle('visible');
+      }
+    }
+
+    function toggleFomoBar() {
+      const bar = document.getElementById('fomo-bar');
+      if (bar) {
+        bar.classList.toggle('visible');
+      }
+    }
+
+    function toggleReminderBar() {
+      const bar = document.getElementById('reminder-bar');
+      if (bar) {
+        bar.classList.toggle('visible');
+      }
+    }
+
+    function toggleInvitationWidget() {
+      const widget = document.getElementById('invitation-widget');
+      if (widget) {
+        widget.classList.toggle('expanded');
+      }
+    }
+
+    function resetDemo() {
+      // Hide all on-site elements
+      document.querySelectorAll('.sticky-bar, .fomo-bar, .reminder-bar').forEach(el => {
+        el.classList.remove('visible');
+      });
+      
+      // Reset invitation widget
+      const widget = document.getElementById('invitation-widget');
+      if (widget) {
+        widget.classList.remove('expanded');
+      }
+
+      // Close all popups
+      if (window.popupSystem) {
+        window.popupSystem.closePopup();
+      }
+    }
+
+    // Auto-show invitation widget on load
+    setTimeout(() => {
+      const widget = document.getElementById('invitation-widget');
+      if (widget && !widget.classList.contains('expanded')) {
+        // Widget will auto-show via its own script
+      }
+    }, 3000);
+  </script>
+
+</body>
+</html>

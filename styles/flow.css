@@ -1,0 +1,406 @@
+/* ============================================
+   3-STEP FLOW SYSTEM
+   Opt-in → Game → Reward
+   ============================================ */
+
+/* ===== FLOW CONTAINER ===== */
+
+.flow-container {
+    width: 100%;
+    position: relative;
+}
+
+.flow-step {
+    display: none;
+    animation: slideInRight var(--transition-base) forwards;
+}
+
+.flow-step.active {
+    display: block;
+}
+
+.flow-step.exiting {
+    animation: slideOutLeft var(--transition-base) forwards;
+}
+
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes slideOutLeft {
+    from {
+        opacity: 1;
+        transform: translateX(0);
+    }
+
+    to {
+        opacity: 0;
+        transform: translateX(-30px);
+    }
+}
+
+/* ===== STEP 1: OPT-IN ===== */
+
+.optin-step {
+    padding: var(--space-xl) 0;
+}
+
+.optin-header {
+    text-align: center;
+    margin-bottom: var(--space-2xl);
+}
+
+.optin-icon {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto var(--space-lg);
+    background: var(--color-primary-gradient);
+    border-radius: var(--radius-xl);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: var(--font-size-4xl);
+    box-shadow: var(--shadow-xl), var(--shadow-glow-primary);
+    animation: pulse 2s infinite;
+}
+
+.optin-title {
+    font-size: var(--font-size-3xl);
+    font-weight: var(--font-weight-bold);
+    font-family: var(--font-family-display);
+    color: var(--color-text-primary);
+    margin-bottom: var(--space-sm);
+}
+
+.optin-subtitle {
+    font-size: var(--font-size-lg);
+    color: var(--color-text-secondary);
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+.optin-form {
+    max-width: 450px;
+    margin: 0 auto;
+}
+
+.optin-form .form-group {
+    margin-bottom: var(--space-lg);
+}
+
+.optin-benefits {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+    margin: var(--space-xl) 0;
+    padding: var(--space-lg);
+    background: var(--color-bg-tertiary);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--color-border);
+}
+
+.optin-benefit {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+    font-size: var(--font-size-sm);
+    color: var(--color-text-secondary);
+}
+
+.optin-benefit-icon {
+    width: 24px;
+    height: 24px;
+    background: var(--color-success);
+    border-radius: var(--radius-full);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: var(--font-size-xs);
+    flex-shrink: 0;
+}
+
+.optin-privacy {
+    font-size: var(--font-size-xs);
+    color: var(--color-text-tertiary);
+    text-align: center;
+    margin-top: var(--space-md);
+}
+
+.optin-privacy a {
+    color: var(--color-primary);
+    text-decoration: none;
+}
+
+.optin-privacy a:hover {
+    text-decoration: underline;
+}
+
+/* ===== STEP 2: GAME ===== */
+
+.game-step {
+    padding: var(--space-lg) 0;
+}
+
+.game-header {
+    text-align: center;
+    margin-bottom: var(--space-xl);
+}
+
+.game-title {
+    font-size: var(--font-size-2xl);
+    font-weight: var(--font-weight-bold);
+    color: var(--color-text-primary);
+    margin-bottom: var(--space-sm);
+}
+
+.game-instruction {
+    font-size: var(--font-size-base);
+    color: var(--color-text-secondary);
+}
+
+.game-area {
+    min-height: 400px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.game-loading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-lg);
+}
+
+.game-loading-text {
+    font-size: var(--font-size-lg);
+    color: var(--color-text-secondary);
+}
+
+/* ===== STEP 3: REWARD ===== */
+
+.reward-step {
+    padding: var(--space-2xl) 0;
+    text-align: center;
+}
+
+.reward-celebration {
+    margin-bottom: var(--space-2xl);
+}
+
+.reward-icon {
+    font-size: 100px;
+    margin-bottom: var(--space-lg);
+    animation: bounce 1s;
+}
+
+.reward-title {
+    font-size: var(--font-size-4xl);
+    font-weight: var(--font-weight-extrabold);
+    font-family: var(--font-family-display);
+    background: var(--color-primary-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: var(--space-md);
+}
+
+.reward-message {
+    font-size: var(--font-size-lg);
+    color: var(--color-text-secondary);
+    margin-bottom: var(--space-2xl);
+}
+
+.reward-coupon-container {
+    max-width: 500px;
+    margin: 0 auto var(--space-2xl);
+    background: var(--color-bg-elevated);
+    border: 2px dashed var(--color-primary);
+    border-radius: var(--radius-xl);
+    padding: var(--space-2xl);
+    position: relative;
+    overflow: hidden;
+}
+
+.reward-coupon-container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: var(--color-primary-gradient);
+    opacity: 0.05;
+    pointer-events: none;
+}
+
+.reward-coupon-label {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-tertiary);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: var(--space-sm);
+}
+
+.reward-coupon-code {
+    font-size: var(--font-size-3xl);
+    font-weight: var(--font-weight-extrabold);
+    font-family: 'Courier New', monospace;
+    color: var(--color-primary);
+    letter-spacing: 3px;
+    margin-bottom: var(--space-lg);
+    padding: var(--space-md);
+    background: var(--color-bg-secondary);
+    border-radius: var(--radius-md);
+    position: relative;
+}
+
+.reward-coupon-copy {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-sm);
+}
+
+.reward-coupon-copy-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-sm);
+}
+
+.reward-coupon-copy-btn svg {
+    width: 20px;
+    height: 20px;
+}
+
+.reward-details {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+    max-width: 500px;
+    margin: 0 auto var(--space-2xl);
+    padding: var(--space-lg);
+    background: var(--color-bg-tertiary);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--color-border);
+}
+
+.reward-detail {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: var(--font-size-sm);
+}
+
+.reward-detail-label {
+    color: var(--color-text-tertiary);
+}
+
+.reward-detail-value {
+    color: var(--color-text-primary);
+    font-weight: var(--font-weight-semibold);
+}
+
+.reward-actions {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+    max-width: 400px;
+    margin: 0 auto;
+}
+
+.reward-social {
+    margin-top: var(--space-xl);
+    padding-top: var(--space-xl);
+    border-top: 1px solid var(--color-border);
+}
+
+.reward-social-title {
+    font-size: var(--font-size-base);
+    color: var(--color-text-secondary);
+    margin-bottom: var(--space-md);
+}
+
+.reward-social-buttons {
+    display: flex;
+    gap: var(--space-md);
+    justify-content: center;
+}
+
+.reward-social-btn {
+    width: 48px;
+    height: 48px;
+    border-radius: var(--radius-full);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--color-bg-elevated);
+    border: 1px solid var(--color-border);
+    color: var(--color-text-secondary);
+    cursor: pointer;
+    transition: all var(--transition-base);
+    font-size: var(--font-size-xl);
+}
+
+.reward-social-btn:hover {
+    background: var(--color-bg-tertiary);
+    border-color: var(--color-border-strong);
+    color: var(--color-text-primary);
+    transform: translateY(-2px);
+}
+
+/* Confetti Animation */
+.confetti {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background: var(--color-primary);
+    animation: confetti-fall 3s linear forwards;
+}
+
+@keyframes confetti-fall {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(100vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+/* ===== MOBILE RESPONSIVE ===== */
+
+@media (max-width: 640px) {
+    .optin-title {
+        font-size: var(--font-size-2xl);
+    }
+
+    .optin-subtitle {
+        font-size: var(--font-size-base);
+    }
+
+    .reward-title {
+        font-size: var(--font-size-3xl);
+    }
+
+    .reward-coupon-code {
+        font-size: var(--font-size-2xl);
+        letter-spacing: 2px;
+    }
+
+    .reward-actions {
+        width: 100%;
+    }
+}
